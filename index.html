@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カーケア・ラッピング・中古車販売 LP制作提案 | Kairos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark-mid: #1A1A1A;
+    --dark-light: #222222;
+    --red: #CC2020;
+    --red-light: #E83030;
+    --silver: #C0C8D0;
+    --silver-light: #E0E8F0;
+    --silver-pale: #F0F4F8;
+    --white: #FFFFFF;
+    --bg: #F5F5F5;
+    --text: #111111;
+    --text-mid: #444444;
+    --text-light: #888888;
+    --border: #DDDDDD;
+    --border-light: #EEEEEE;
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); line-height:1.85; font-size:15px; -webkit-text-size-adjust:100%; }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,10,10,0.97); border-bottom:2px solid var(--red);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 20px; height:56px;
+  }
+  .nav-logo { display:flex; align-items:center; gap:8px; min-width:0; }
+  .nav-mark { width:28px; height:28px; background:var(--red); border-radius:3px; display:flex; align-items:center; justify-content:center; color:white; font-size:13px; font-weight:700; flex-shrink:0; }
+  .nav-text { font-size:12px; color:rgba(255,255,255,0.5); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nav-badge { font-size:10px; color:var(--silver); border:1px solid rgba(192,200,208,0.4); padding:3px 10px; border-radius:2px; white-space:nowrap; flex-shrink:0; }
+
+  /* HERO */
+  .hero {
+    background:var(--black);
+    padding:88px 20px 64px;
+    position:relative; overflow:hidden;
+    border-bottom:1px solid rgba(204,32,32,0.3);
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 80% 50%, rgba(204,32,32,0.12) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  /* Grid texture */
+  .hero::after {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+  }
+  .hero-inner { position:relative; z-index:1; max-width:1060px; margin:0 auto; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(204,32,32,0.15); border:1px solid rgba(204,32,32,0.4);
+    color:#FF8080; font-size:11px; letter-spacing:0.12em;
+    padding:5px 14px; border-radius:2px; margin-bottom:20px;
+  }
+  .hero-title {
+    font-family:'Noto Serif JP',serif;
+    font-size:clamp(22px,5.5vw,42px); font-weight:500;
+    line-height:1.45; color:white; margin-bottom:16px;
+  }
+  .hero-title em { font-style:normal; color:var(--silver-light); }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.55); line-height:2; max-width:540px; margin-bottom:28px; }
+  .hero-services { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
+  .hero-service-tag {
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12);
+    font-size:12px; padding:6px 14px; border-radius:2px; color:rgba(255,255,255,0.75);
+  }
+  .hero-cta {
+    display:inline-block; background:var(--red); color:white;
+    padding:13px 30px; border-radius:3px;
+    font-size:14px; font-weight:700; text-decoration:none;
+    box-shadow:0 4px 20px rgba(204,32,32,0.4);
+  }
+
+  /* SECTION */
+  section { padding:64px 0; }
+  .container { max-width:1060px; margin:0 auto; padding:0 20px; }
+  .sec-label {
+    font-size:10px; letter-spacing:0.3em; color:var(--red);
+    text-transform:uppercase; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .sec-label::before { content:''; width:16px; height:1px; background:var(--red); }
+  .sec-title {
+    font-family:'Noto Serif JP',serif;
+    font-size:clamp(20px,4vw,30px); font-weight:500;
+    color:var(--text); margin-bottom:12px; line-height:1.5;
+  }
+  .sec-title em { font-style:normal; color:var(--red); }
+  .sec-desc { font-size:14px; color:var(--text-mid); line-height:2; max-width:600px; }
+
+  /* MOCK */
+  .mock-section { background:white; border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); }
+  .mock-browser { margin-top:40px; border:1px solid #CCC; border-radius:8px; overflow:hidden; box-shadow:0 16px 60px rgba(0,0,0,0.1); }
+  .browser-bar { background:#E0DCDA; padding:10px 14px; display:flex; align-items:center; gap:7px; border-bottom:1px solid #CCC; }
+  .b-dot { width:10px; height:10px; border-radius:50%; }
+  .b-url { flex:1; background:white; border-radius:10px; padding:4px 12px; font-size:11px; color:#999; margin:0 10px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  /* Mock nav */
+  .mock-nav {
+    background:var(--black); padding:0 28px;
+    display:flex; align-items:center; height:52px;
+    border-bottom:2px solid var(--red); gap:16px; overflow:hidden;
+  }
+  .mock-logo {
+    display:flex; align-items:center; gap:8px; margin-right:auto;
+  }
+  .mock-logo-mark { width:26px; height:26px; background:var(--red); border-radius:3px; display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:700; }
+  .mock-logo-name { font-family:'Noto Serif JP',serif; font-size:14px; color:white; white-space:nowrap; }
+  .mock-nav-link { font-size:11px; color:rgba(255,255,255,0.55); white-space:nowrap; }
+  .mock-nav-cta { background:var(--red); color:white; padding:7px 16px; border-radius:2px; font-size:11px; font-weight:700; white-space:nowrap; }
+
+  /* Mock FV */
+  .mock-fv {
+    background:var(--black); padding:48px 28px;
+    position:relative; overflow:hidden; min-height:240px;
+  }
+  .mock-fv::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 75% 50%, rgba(204,32,32,0.15) 0%, transparent 55%);
+  }
+  .mock-fv::after {
+    content:'🚗'; position:absolute; right:28px; top:50%;
+    transform:translateY(-50%); font-size:96px; opacity:0.12;
+  }
+  .mock-fv-inner { position:relative; z-index:1; }
+  .mock-fv-badge {
+    display:inline-block; background:rgba(204,32,32,0.2); border:1px solid rgba(204,32,32,0.5);
+    color:#FF8080; font-size:10px; padding:4px 12px; border-radius:1px;
+    margin-bottom:12px; letter-spacing:0.12em;
+  }
+  .mock-fv-title {
+    font-family:'Noto Serif JP',serif;
+    font-size:clamp(18px,4vw,28px); color:white; line-height:1.55; margin-bottom:10px;
+  }
+  .mock-fv-title span { color:var(--silver-light); }
+  .mock-fv-sub { font-size:12px; color:rgba(255,255,255,0.6); line-height:2; max-width:400px; margin-bottom:20px; }
+  .mock-fv-btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .mock-fv-btn-main { background:var(--red); color:white; padding:11px 22px; border-radius:2px; font-size:12px; font-weight:700; }
+  .mock-fv-btn-sub { border:1px solid rgba(255,255,255,0.3); color:rgba(255,255,255,0.75); padding:10px 20px; border-radius:2px; font-size:12px; }
+
+  /* Mock services */
+  .mock-services {
+    display:grid; grid-template-columns:1fr;
+    background:var(--dark-mid); border-top:1px solid #333;
+  }
+  @media(min-width:480px){ .mock-services { grid-template-columns:repeat(3,1fr); } }
+
+  .mock-service { padding:24px 20px; border-bottom:1px solid #333; text-align:center; }
+  @media(min-width:480px){
+    .mock-service { border-bottom:none; border-right:1px solid #333; }
+    .mock-service:last-child { border-right:none; }
+  }
+  .mock-service-icon { font-size:28px; margin-bottom:8px; }
+  .mock-service-name { font-size:13px; font-weight:700; color:white; margin-bottom:4px; }
+  .mock-service-desc { font-size:11px; color:rgba(255,255,255,0.5); line-height:1.8; }
+  .mock-service-link { display:inline-block; margin-top:8px; font-size:10px; color:var(--red); letter-spacing:0.05em; }
+
+  /* Mock detail sections */
+  .mock-section-white { padding:32px 28px; background:white; border-top:1px solid var(--border-light); }
+  .mock-section-dark { padding:32px 28px; background:var(--dark); border-top:1px solid #333; }
+  .mock-section-gray { padding:32px 28px; background:var(--silver-pale); border-top:1px solid var(--border-light); }
+
+  .mock-h2 { font-family:'Noto Serif JP',serif; font-size:18px; color:white; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .mock-h2::before { content:''; width:3px; height:20px; background:var(--red); border-radius:2px; }
+  .mock-h2-light { font-family:'Noto Serif JP',serif; font-size:18px; color:var(--text); margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .mock-h2-light::before { content:''; width:3px; height:20px; background:var(--red); border-radius:2px; }
+
+  /* Service detail cards */
+  .mock-detail-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+  @media(min-width:480px){ .mock-detail-grid { grid-template-columns:1fr 1fr; } }
+
+  .mock-detail-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:18px; }
+  .mock-detail-card-white { background:white; border:1px solid var(--border-light); border-radius:6px; padding:18px; border-left:3px solid var(--red); }
+  .mock-detail-icon { font-size:22px; margin-bottom:8px; }
+  .mock-detail-title { font-size:13px; font-weight:700; margin-bottom:4px; }
+  .mock-detail-title-dark { color:white; }
+  .mock-detail-title-light { color:var(--text); }
+  .mock-detail-body { font-size:11px; color:rgba(255,255,255,0.55); line-height:1.9; }
+  .mock-detail-body-light { font-size:11px; color:var(--text-mid); line-height:1.9; }
+
+  /* CTA banner */
+  .mock-cta-bar {
+    background:linear-gradient(135deg,var(--red),#A01010);
+    padding:28px 28px; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:14px;
+    border-top:1px solid #330000;
+  }
+  .mock-cta-title { font-family:'Noto Serif JP',serif; font-size:16px; color:white; }
+  .mock-cta-sub { font-size:11px; color:rgba(255,255,255,0.7); margin-top:3px; }
+  .mock-cta-btn { background:white; color:var(--red); padding:11px 24px; border-radius:2px; font-size:12px; font-weight:700; white-space:nowrap; }
+
+  /* Footer mock */
+  .mock-footer { background:#050505; padding:20px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .mock-footer-logo { font-family:'Noto Serif JP',serif; font-size:13px; color:rgba(255,255,255,0.5); }
+  .mock-footer-links { display:flex; gap:14px; font-size:10px; color:rgba(255,255,255,0.3); }
+
+  /* CONCEPT */
+  .concept-section { background:var(--bg); }
+  .concept-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:40px; }
+  @media(min-width:640px){ .concept-grid { grid-template-columns:1fr 1fr; gap:20px; } }
+
+  .concept-card { background:white; border:1px solid var(--border-light); border-radius:8px; padding:24px; border-top:3px solid var(--red); }
+  .concept-icon { font-size:24px; margin-bottom:10px; }
+  .concept-title { font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px; }
+  .concept-body { font-size:13px; color:var(--text-mid); line-height:2; }
+
+  /* ESTIMATE */
+  .estimate-section { background:white; border-top:1px solid var(--border-light); }
+  .estimate-grid { display:grid; grid-template-columns:1fr; gap:20px; margin-top:40px; }
+  @media(min-width:640px){ .estimate-grid { grid-template-columns:1fr 1fr; gap:24px; } }
+
+  .scope-list { list-style:none; }
+  .scope-item { display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--border-light); font-size:13px; color:var(--text-mid); }
+  .scope-item::before { content:'—'; color:var(--red); font-size:12px; flex-shrink:0; }
+  .price-card { background:var(--dark); border-radius:8px; overflow:hidden; border:1px solid #333; }
+  .price-header { background:linear-gradient(135deg,var(--red),#A01010); color:white; padding:22px 24px; }
+  .price-header-label { font-size:11px; letter-spacing:0.15em; opacity:0.8; margin-bottom:4px; }
+  .price-header-amount { font-size:34px; font-weight:700; }
+  .price-header-note { font-size:11px; opacity:0.7; margin-top:4px; }
+  .price-body { padding:22px 24px; }
+  .price-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:13px; }
+  .price-row:last-child { border-bottom:none; }
+  .price-row-label { color:rgba(255,255,255,0.55); }
+  .price-row-val { color:white; font-weight:500; }
+  .price-note { font-size:11px; color:var(--text-light); line-height:2; margin-top:14px; }
+
+  /* PORTFOLIO */
+  .portfolio-section { background:var(--bg); border-top:1px solid var(--border-light); }
+  .portfolio-grid { display:grid; grid-template-columns:1fr; gap:14px; margin-top:40px; }
+  @media(min-width:640px){ .portfolio-grid { grid-template-columns:1fr 1fr; } }
+  @media(min-width:1024px){ .portfolio-grid { grid-template-columns:repeat(3,1fr); } }
+
+  .portfolio-card { border:1px solid var(--border-light); border-radius:8px; overflow:hidden; text-decoration:none; color:inherit; display:block; background:white; transition:transform 0.2s; }
+  .portfolio-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,0.08); }
+  .portfolio-thumb { height:110px; display:flex; align-items:center; justify-content:center; font-size:38px; }
+  .portfolio-info { padding:16px; }
+  .portfolio-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px; }
+  .portfolio-desc { font-size:12px; color:var(--text-mid); line-height:1.7; margin-bottom:6px; }
+  .portfolio-url { font-size:10px; color:var(--red); word-break:break-all; }
+
+  /* CTA */
+  .cta-section { background:var(--dark); padding:72px 20px; text-align:center; border-top:2px solid var(--red); }
+  .cta-title { font-family:'Noto Serif JP',serif; font-size:clamp(20px,4vw,30px); color:white; font-weight:500; line-height:1.7; margin-bottom:14px; }
+  .cta-title em { font-style:normal; color:var(--silver-light); }
+  .cta-desc { font-size:14px; color:rgba(255,255,255,0.55); line-height:2; max-width:480px; margin:0 auto 32px; }
+  .cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn-red { background:var(--red); color:white; padding:14px 32px; border-radius:3px; font-size:14px; font-weight:700; text-decoration:none; box-shadow:0 4px 20px rgba(204,32,32,0.4); }
+  .btn-outline { border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.65); padding:12px 28px; border-radius:3px; font-size:14px; text-decoration:none; }
+
+  footer { background:#050505; padding:24px 20px; text-align:center; }
+  footer p { font-size:11px; color:rgba(255,255,255,0.2); line-height:2; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:translateY(0);} }
+  .hero-inner > * { animation:fadeUp 0.7s ease both; }
+  .hero-inner > *:nth-child(1){ animation-delay:0.05s; }
+  .hero-inner > *:nth-child(2){ animation-delay:0.18s; }
+  .hero-inner > *:nth-child(3){ animation-delay:0.32s; }
+  .hero-inner > *:nth-child(4){ animation-delay:0.46s; }
+  .hero-inner > *:nth-child(5){ animation-delay:0.60s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-mark">K</div>
+    <span class="nav-text">車のラッピング・コーティング・中古車販売 LP制作提案</span>
+  </div>
+  <div class="nav-badge">s1823lotus様専用</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">KAIROS 制作提案書 ── s1823lotus様向け</div>
+    <h1 class="hero-title">
+      「このお店に任せたい」と<br>
+      <em>直感的に伝わるLP</em>を作ります。
+    </h1>
+    <p class="hero-sub">黒×シルバー×赤の高級感ある配色で、ラッピング・コーティング・中古車販売の3サービスを20〜50代男性に分かりやすく整理した導線設計でご提案します。ワイヤー・素材をご提供いただけるとのことで、スムーズに進行できます。</p>
+    <div class="hero-services">
+      <span class="hero-service-tag">🎨 カーラッピング</span>
+      <span class="hero-service-tag">✨ コーティング</span>
+      <span class="hero-service-tag">🚗 中古車販売</span>
+    </div>
+    <a href="#mock" class="hero-cta">制作イメージを見る →</a>
+  </div>
+</div>
+
+<!-- MOCK -->
+<section class="mock-section" id="mock">
+  <div class="container">
+    <div class="sec-label">制作イメージ</div>
+    <h2 class="sec-title">LPモックアップ</h2>
+    <p class="sec-desc">こちらのイメージで制作します。ワイヤー・ラフ案・写真・文章はご提供いただいた素材に差し替えます。</p>
+
+    <div class="mock-browser">
+      <div class="browser-bar">
+        <div class="b-dot" style="background:#FF5F57;"></div>
+        <div class="b-dot" style="background:#FEBC2E;"></div>
+        <div class="b-dot" style="background:#28C840;"></div>
+        <div class="b-url">○○-cars.jp</div>
+      </div>
+
+      <!-- Nav -->
+      <div class="mock-nav">
+        <div class="mock-logo">
+          <div class="mock-logo-mark">C</div>
+          <div class="mock-logo-name">○○ CARS</div>
+        </div>
+        <span class="mock-nav-link">ラッピング</span>
+        <span class="mock-nav-link">コーティング</span>
+        <span class="mock-nav-link">中古車販売</span>
+        <span class="mock-nav-link">会社概要</span>
+        <div class="mock-nav-cta">無料相談・予約</div>
+      </div>
+
+      <!-- FV -->
+      <div class="mock-fv">
+        <div class="mock-fv-inner">
+          <div class="mock-fv-badge">カーケア・ラッピング・中古車販売 新規オープン</div>
+          <div class="mock-fv-title">
+            あなたの車を、<br>
+            <span>もっとかっこよく。</span>
+          </div>
+          <div class="mock-fv-sub">
+            カーラッピング・ガラスコーティング・中古車販売まで。<br>
+            プロの技術で、あなたの1台をご提案します。
+          </div>
+          <div class="mock-fv-btns">
+            <div class="mock-fv-btn-main">📞 無料相談・予約する</div>
+            <div class="mock-fv-btn-sub">サービス一覧を見る</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3サービス -->
+      <div class="mock-services">
+        <div class="mock-service">
+          <div class="mock-service-icon">🎨</div>
+          <div class="mock-service-name">カーラッピング</div>
+          <div class="mock-service-desc">フルラッピング・パーツラッピング。色・デザインを自由に変更</div>
+          <div class="mock-service-link">詳しく見る →</div>
+        </div>
+        <div class="mock-service">
+          <div class="mock-service-icon">✨</div>
+          <div class="mock-service-name">コーティング</div>
+          <div class="mock-service-desc">ガラスコーティングで塗装を守り、美しさを長期間キープ</div>
+          <div class="mock-service-link">詳しく見る →</div>
+        </div>
+        <div class="mock-service">
+          <div class="mock-service-icon">🚗</div>
+          <div class="mock-service-name">中古車販売</div>
+          <div class="mock-service-desc">厳選した中古車を販売。ラッピング・コーティング済み車両も</div>
+          <div class="mock-service-link">詳しく見る →</div>
+        </div>
+      </div>
+
+      <!-- ラッピング詳細 -->
+      <div class="mock-section-dark">
+        <div class="mock-h2">カーラッピング</div>
+        <div class="mock-detail-grid">
+          <div class="mock-detail-card">
+            <div class="mock-detail-icon">🎨</div>
+            <div class="mock-detail-title mock-detail-title-dark">フルラッピング</div>
+            <div class="mock-detail-body">車全体を好みのカラー・デザインに。剥がせるので元に戻せます。</div>
+          </div>
+          <div class="mock-detail-card">
+            <div class="mock-detail-icon">🔧</div>
+            <div class="mock-detail-title mock-detail-title-dark">パーツラッピング</div>
+            <div class="mock-detail-body">ルーフ・ボンネット・サイドミラーなど部分的なアクセントに。</div>
+          </div>
+          <div class="mock-detail-card">
+            <div class="mock-detail-icon">🏢</div>
+            <div class="mock-detail-title mock-detail-title-dark">商用ラッピング</div>
+            <div class="mock-detail-body">社名・ロゴ・デザインを車体に。走る広告塔として活用できます。</div>
+          </div>
+          <div class="mock-detail-card">
+            <div class="mock-detail-icon">💰</div>
+            <div class="mock-detail-title mock-detail-title-dark">料金・施工期間</div>
+            <div class="mock-detail-body">フルラッピング：￥〇〇〜　施工期間：〇〜〇日程度</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- コーティング -->
+      <div class="mock-section-gray">
+        <div class="mock-h2-light">コーティング</div>
+        <div class="mock-detail-grid">
+          <div class="mock-detail-card-white">
+            <div class="mock-detail-icon">✨</div>
+            <div class="mock-detail-title mock-detail-title-light">ガラスコーティング</div>
+            <div class="mock-detail-body-light">高硬度のガラス被膜で塗装を傷・汚れ・紫外線から長期保護。</div>
+          </div>
+          <div class="mock-detail-card-white">
+            <div class="mock-detail-icon">🛡️</div>
+            <div class="mock-detail-title mock-detail-title-light">プレミアムコーティング</div>
+            <div class="mock-detail-body-light">最高級コーティング剤を使用。鏡面仕上げで輝きが持続。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 予約CTA -->
+      <div class="mock-cta-bar">
+        <div>
+          <div class="mock-cta-title">まずは無料相談・お見積もりから</div>
+          <div class="mock-cta-sub">お気軽にお問い合わせください。丁寧にご対応します。</div>
+        </div>
+        <div class="mock-cta-btn">📅 無料相談・予約する</div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mock-footer">
+        <div class="mock-footer-logo">○○ CARS</div>
+        <div class="mock-footer-links">
+          <span>会社概要</span><span>採用情報</span><span>利用規約</span><span>プライバシーポリシー</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept-section">
+  <div class="container">
+    <div class="sec-label">Design Concept</div>
+    <h2 class="sec-title">デザイン・設計の<em>こだわり</em></h2>
+    <p class="sec-desc">20〜50代男性に「このお店に任せたい」と直感的に伝わる設計にこだわります。</p>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">🎨</div>
+        <div class="concept-title">黒×シルバー×赤 ── 高級感・先進的</div>
+        <div class="concept-body">ご希望の「黒系・先進的・男性的・高級感」を体現する配色。車のショールームや高級カーブランドが使う王道カラーで、ターゲット層に即座に刺さります。</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">🔀</div>
+        <div class="concept-title">3サービスの導線を明確に整理</div>
+        <div class="concept-body">ラッピング・コーティング・中古車販売はターゲットと購買行動が異なります。FV直下の3サービスナビゲーションで、訪問者が迷わず目的のサービスに辿り着ける設計にします。</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📱</div>
+        <div class="concept-title">スマホ重視のレスポンシブ設計</div>
+        <div class="concept-body">「スマホ閲覧重視」とのご要望に応え、スマホでの見やすさを最優先。ボタンを大きく・情報を縦積みで整理し、スマホからの予約・問い合わせを促します。</div>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">📅</div>
+        <div class="concept-title">予約ページへの自然な導線</div>
+        <div class="concept-body">FV・サービス詳細・ページ末尾の複数箇所に「無料相談・予約」CTAを配置。「気になる → すぐ予約」の流れを設計します。SNS導線も含めてご相談可能です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<section class="estimate-section">
+  <div class="container">
+    <div class="sec-label">Scope & Estimate</div>
+    <h2 class="sec-title">対応範囲とお見積もり</h2>
+    <p class="sec-desc">ワイヤー・ラフ案・画像・文章をご提供いただけるとのことで、デザイン・コーディングに集中して進行できます。</p>
+    <div class="estimate-grid">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.15em;color:var(--text-light);margin-bottom:18px;">対応スコープ</div>
+        <ul class="scope-list">
+          <li class="scope-item">LPデザイン（黒×シルバー×赤・高級感）</li>
+          <li class="scope-item">コーディング・実装（5ページ程度）</li>
+          <li class="scope-item">スマホ対応（レスポンシブ）</li>
+          <li class="scope-item">SEO基本設定</li>
+          <li class="scope-item">予約ページ・お問い合わせフォーム設置</li>
+          <li class="scope-item">3サービスの導線設計</li>
+          <li class="scope-item">修正対応3回まで</li>
+          <li class="scope-item">SNS導線設計（ご相談可）</li>
+        </ul>
+        <div style="margin-top:18px;background:#FFF5F5;border:1px solid #FFCCCC;border-radius:8px;padding:18px;font-size:13px;color:var(--text-mid);line-height:2;">
+          <strong style="color:var(--red);">継続対応について</strong><br>
+          納品後のコンテンツ更新・機能追加・SNS導線強化など、継続的なサポートにも対応できます。
+        </div>
+      </div>
+      <div>
+        <div class="price-card">
+          <div class="price-header">
+            <div class="price-header-label">お見積もり（税込）</div>
+            <div class="price-header-amount">165,000円</div>
+            <div class="price-header-note">7月末納品・全要件対応</div>
+          </div>
+          <div class="price-body">
+            <div class="price-row"><div class="price-row-label">LPデザイン・コーディング</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">5ページ実装</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">スマホ対応・SEO基本設定</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">予約フォーム設置</div><div class="price-row-val">含む</div></div>
+            <div class="price-row"><div class="price-row-label">修正対応</div><div class="price-row-val">3回まで</div></div>
+            <div class="price-row"><div class="price-row-label">納期</div><div class="price-row-val">7月末まで</div></div>
+          </div>
+        </div>
+        <div class="price-note">※ ワイヤー・ラフ案・画像・文章はご提供いただけるとのことで、制作に集中できます<br>※ サーバー・ドメインはご用意済みとのことでスムーズに進行できます</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section">
+  <div class="container">
+    <div class="sec-label">Portfolio</div>
+    <h2 class="sec-title">制作実績</h2>
+    <div class="portfolio-grid">
+      <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#1A1A1A,#333333);">🏢</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">LP・コーポレートサイト実績</div>
+          <div class="portfolio-desc">各種LP・コーポレートサイトの制作実績一覧</div>
+          <div class="portfolio-url">kairos-epsilon.github.io/kairos-portfolio/</div>
+        </div>
+      </a>
+      <a href="https://shibue-shoten.github.io/shibue320/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#2A2A2A,#444444);">🏪</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">コーポレートHP実績</div>
+          <div class="portfolio-desc">BtoB・店舗系コーポレートサイトの実績</div>
+          <div class="portfolio-url">shibue-shoten.github.io/shibue320/</div>
+        </div>
+      </a>
+      <a href="https://writeful.academy/" target="_blank" class="portfolio-card">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,#111111,#2A2A2A);">🌐</div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">HP・実装系実績</div>
+          <div class="portfolio-desc">デザイン・コーディング・レスポンシブ対応の実績</div>
+          <div class="portfolio-url">writeful.academy/</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">
+    「このお店に任せたい」と思わせる<br>
+    <em>LPを、一緒に作りましょう。</em>
+  </h2>
+  <p class="cta-desc">ワイヤー・素材をご提供いただけるとのことでスムーズに進行できます。7月末納品も問題ありません。</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-red">Kairosに相談する</a>
+    <a href="https://kairos-epsilon.github.io/kairos-portfolio/" target="_blank" class="btn-outline">実績を確認する</a>
+  </div>
+</section>
+
+<footer>
+  <p>Kairos ／ Webディレクター：渋谷俊久<br>この提案書はs1823lotus様専用の制作提案書です</p>
+</footer>
+
+</body>
+</html>
